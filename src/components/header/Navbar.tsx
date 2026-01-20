@@ -98,8 +98,8 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-            <div className="flex gap-2 bg-sky-700 px-3 py-1 rounded-full justify-center items-center text-white hover:bg-sky-800 cursor-pointer transition-colors">
-              <span className="text-sm">Daftar SPMB</span>
+            <div className="flex gap-2 bg-sky-700 px-4 py-1 rounded-full justify-center items-center text-white hover:bg-sky-800 cursor-pointer transition-colors">
+              <span className="text-sm">Ayo Cheekout</span>
               <CircleArrowRight size={18} />
             </div>
           </div>

@@ -24,19 +24,17 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
-/* Custom Bullets untuk Swiper */
 .swiper-custom-bullet {
   width: 10px;
   height: 10px;
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-/* Bullet saat Aktif */
+/* Active bullet */
 .swiper-custom-bullet-active {
-  background-color: #ffffff;
-  width: 30px; /* Lebih panjang */
-  border-radius: 5px;
+  width: 28px;
+  background-color: white;
 }

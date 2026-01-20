@@ -64,7 +64,7 @@ export default function HeroSection() {
   };
   const activeSlide = slides[activeIndex];
   return (
-    <section className="relative w-full h-150 md:h-175 bg-white text-white ">
+    <section className="relative w-full h-150 md:h-175 bg-white text-white px-10">
       {/* --- LAYER 1: SWIPER (BACKGROUND IMAGE) --- */}
       <Swiper
         modules={[Autoplay, Pagination]}
@@ -90,19 +90,19 @@ export default function HeroSection() {
           <SwiperSlide key={index}>
             <div className="w-full h-full">
               {/* INNER: padding visual per slide */}
-              <div className="relative h-full px-4 md:px-10">
-                <div className="relative w-full h-full rounded-2xl overflow-hidden ">
-                  <Image
-                    src={slide.image}
-                    alt={slide.title}
-                    fill
-                    className="object-cover "
-                    priority={index === 0}
-                  />
-                  {/* Overlay Gradient Gelap supaya teks terbaca jelas */}
-                  <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent"></div>
-                </div>
+              {/* <div className="relative h-full px-4 md:px-10"> */}
+              <div className="relative w-full h-full rounded-2xl overflow-hidden ">
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  fill
+                  className="object-cover "
+                  priority={index === 0}
+                />
+                {/* Overlay Gradient Gelap supaya teks terbaca jelas */}
+                <div className="absolute inset-0 bg-linear-to-t from-black/40 via-black/10 to-transparent"></div>
               </div>
+              {/* </div> */}
             </div>
           </SwiperSlide>
         ))}
@@ -110,30 +110,28 @@ export default function HeroSection() {
 
       {/* --- LAYER 2: KONTEN OVERLAY (UI) --- */}
       <div className="absolute inset-0 z-10 flex flex-col justify-end pb-10 md:pb-16 pointer-events-none">
-        <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container w-full mx-auto px-4 sm:px-6 lg:px-8">
           {/* CONTAINER KONTEN  */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-8">
             {/* --- ROW 1: JUDUL & BULLETS --- */}
             <div className="flex flex-col md:flex-row justify-between items-end gap-4">
-              {/* Judul (Kiri) */}
+              {/* Judul */}
               <h2
-                // key={activeIndex} mentrigger animasi fade-in ulang saat slide ganti
                 key={`title-${activeIndex}`}
                 className="text-3xl md:text-5xl font-bold leading-tight animate-fadeIn"
               >
                 {activeSlide.title}
               </h2>
 
-              {/* Bullets (pointer-events-auto agar tombol bisa diklik) */}
-              {/* Class ini ditarget oleh Swiper pagination via prop 'el' */}
-              <div className="pointer-events-auto custom-pagination-container flex gap-3 mb-2"></div>
+              {/* Bullets */}
+              <div className="pointer-events-auto shrink-0 max-w-32 custom-pagination-container flex gap-2 mb-2 bg-white/20 rounded-full p-2"></div>
             </div>
 
             {/* --- ROW 2: PROGRESS BAR --- */}
             <div className="w-full h-0.5 bg-white/30 rounded-full overflow-hidden">
               <div
                 ref={progressBarRef}
-                className="h-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]"
+                className="h-full bg-white shadow-[0_0_10px_rgba(59,130,246,0.5)]"
                 style={{ width: "0%" }}
               ></div>
             </div>
@@ -143,7 +141,7 @@ export default function HeroSection() {
               {/* Deskripsi (Kiri) */}
               <p
                 key={`desc-${activeIndex}`}
-                className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed animate-fadeIn delay-100"
+                className="text-white text-base md:text-lg max-w-2xl leading-relaxed animate-fadeIn delay-100"
               >
                 {activeSlide.description}
               </p>
@@ -151,7 +149,7 @@ export default function HeroSection() {
               {/* Tombol (Kanan) */}
               <Link
                 href="/about"
-                className="pointer-events-auto group relative inline-flex items-center gap-2 px-8 py-3 bg-white text-black rounded-full font-semibold transition-transform active:scale-95 hover:bg-gray-100"
+                className="pointer-events-auto group relative inline-flex items-center gap-2 px-8 py-1 bg-white text-black rounded-full font-medium transition-transform active:scale-95 hover:bg-gray-100"
               >
                 Selengkapnya
                 {/* Icon panah kecil */}
